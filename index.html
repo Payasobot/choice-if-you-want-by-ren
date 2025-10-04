@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Info Java Project</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+    pre {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      text-align: left;
+      border-radius: 10px;
+      overflow-x: auto;
+      color: #00ffcc;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+    h2 {
+      margin-top: 30px;
+    }
+    a {
+      background: white;
+      color: #2575fc;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #2575fc;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to My Java Student Info Project 💻</h1>
+  <p>This project lets you choose between a counting tool and a calculator — written in Java.</p>
+  <a href="https://github.com/YOUR_USERNAME/YOUR_REPO_NAME" target="_blank">View on GitHub</a>
+
+  <h2>📘 Java Source Code:</h2>
+  <pre>
+package trylang;
+import java.util.Scanner;
+
+public class Student_info {
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Hello, welcome to my page!");
+        System.out.print("Ready ka na ba? (yes/no): "); 
+        String ready = sc.nextLine(); 
+
+        if (ready.equalsIgnoreCase("yes")) {
+            System.out.println("Ok, here's the question!");
+
+            while (true) {
+                System.out.print("Pili ka ano gusto mo (count/calculator): ");
+                String pili = sc.nextLine();
+
+                if (pili.equalsIgnoreCase("count")) { 
+                    int a, b;
+                    System.out.print("Enter first number: ");
+                    a = sc.nextInt();
+                    System.out.print("Enter second number: ");
+                    b = sc.nextInt();
+                    sc.nextLine(); // clear buffer
+
+                    while (a <= b) {
+                        System.out.println(a);
+                        a++;
+                    }
+                } 
+                else if (pili.equalsIgnoreCase("calculator")) {
+                    System.out.print("Enter first number: ");
+                    int first = sc.nextInt();
+                    System.out.print("Choose an operator (+, -, *, /): ");
+                    char op = sc.next().charAt(0);
+                    System.out.print("Enter second number: ");
+                    int second = sc.nextInt();
+                    sc.nextLine(); // clear buffer
+
+                    double result;
+                    switch (op) {
+                        case '+':
+                            result = first + second;
+                            System.out.println("Result: " + result);
+                            break;
+                        case '-':
+                            result = first - second;
+                            System.out.println("Result: " + result);
+                            break;
+                        case '*':
+                            result = first * second;
+                            System.out.println("Result: " + result);
+                            break;
+                        case '/':
+                            if (second != 0) {
+                                result = (double) first / second;
+                                System.out.println("Result: " + result);
+                            } else {
+                                System.out.println("Error: Division by zero!");
+                            }
+                            break;
+                        default:
+                            System.out.println("Invalid operator!");
+                    }
+                } 
+                else {
+                    System.out.println("Invalid choice. Try again!");
+                }
+
+                System.out.print("Gusto mo bang ulitin? (yes/no): ");
+                String again = sc.nextLine();
+                if (!again.equalsIgnoreCase("yes")) {
+                    System.out.println("Salamat! Goodbye!");
+                    break;
+                }
+            }
+        } 
+        else {
+            System.out.println("Okay, balik ka nalang pag ready ka na!");
+        }
+
+        sc.close();
+    }
+}
+  </pre>
+</body>
+</html>
